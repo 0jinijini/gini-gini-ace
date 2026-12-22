@@ -112,100 +112,121 @@ render();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
  
+
+
+<style>
+#ace02 {
+  margin:20px 0;
+  padding:18px;
+  border:1px solid #888;
+  border-radius:14px;
+}
+#ace02 .staff {
+  padding:12px;
+  margin:10px 0;
+  border:1px solid #888;
+  border-radius:10px;
+}
+#ace02 input,#ace02 select {
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+}
+</style>
+
+<section id="ace02">
+  <h2>🤖 GINI GINI ACE 0.2</h2>
+  <p>AI 직원 업무 관리 센터</p>
+  <div id="aceStaff"></div>
+  <h3>새 업무 등록</h3>
+  <input id="aceTitle" placeholder="업무 제목">
+  <select id="aceOwner">
+    <option>AI 총괄기획</option>
+    <option>AI 조사분석</option>
+    <option>AI 개발</option>
+    <option>AI 마케팅</option>
+    <option>AI 사업개발</option>
+    <option>AI 재무관리</option>
+  </select>
+  <button type="button" onclick="aceAdd()">업무 등록</button>
+  <div id="aceTasks"></div>
+</section>
+
 <script>
- 
 (function(){
-  const key = 'gini_ace_progress_02';
-  let progress = JSON.parse(
-    localStorage.getItem(key) || '{}'
-  );
-
-  const panel = document.createElement('div');
-  panel.className = 'section card';
-  panel.innerHTML = `
-    <h2>🤖 AI 직원 업무 현황</h2>
-    <div id="aiStaffStatus"></div>
-  `;
-
-  document.getElementById('dashboard')
-    .appendChild(panel);
-
-  const staff = [
-    'ChatGPT · 총괄기획',
-    'Gemini · 조사분석',
-    'Pickle · 실행운영'
-  ];
-
-  function updateStaff(){
-    const target =
-      document.getElementById('aiStaffStatus');
-
-    target.innerHTML = staff.map(name=>{
-      const jobs = state.tasks.filter(
-        t => t.owner === name
-      );
-
-      const done = jobs.filter(
-        t => t.status === '완료'
-      ).length;
-
-      return `
-        <div class="item">
-          <b>${esc(name)}</b>
-          <p class="muted">
-            배정 ${jobs.length}건 /
-            완료 ${done}건
-          </p>
-        </div>
-      `;
-    }).join('');
+  const key='gini_ace_v02_tasks';
+  let jobs=[];
+  try {
+    jobs=JSON.parse(localStorage.getItem(key)||'[]');
+  } catch(e) {
+    jobs=[];
   }
 
-  const oldRender = render;
+  const staff=[
+    'AI 총괄기획','AI 조사분석','AI 개발',
+    'AI 마케팅','AI 사업개발','AI 재무관리'
+  ];
 
-  render = function(){
-    oldRender();
-    updateStaff();
+  function save(){
+    localStorage.setItem(key,JSON.stringify(jobs));
+    draw();
+  }
+
+  function draw(){
+    document.getElementById('aceStaff').innerHTML=
+      staff.map(s=>{
+        const n=jobs.filter(j=>j.owner===s).length;
+        return '<div class="staff"><b>'+s+
+          '</b><p>담당 업무 '+n+'건</p></div>';
+      }).join('');
+
+    document.getElementById('aceTasks').innerHTML=
+      jobs.map((j,i)=>`
+        <div class="staff">
+          <b>${escapeText(j.title)}</b>
+          <p>${escapeText(j.owner)}</p>
+          <p>진행률: ${j.progress}%</p>
+          <input type="range" min="0" max="100"
+            value="${j.progress}"
+            onchange="aceUpdate(${i},this.value)">
+          <button type="button"
+            onclick="aceDelete(${i})">삭제</button>
+        </div>
+      `).join('');
+  }
+
+  function escapeText(s){
+    return String(s).replace(/[&<>"']/g,c=>({
+      '&':'&amp;','<':'&lt;','>':'&gt;',
+      '"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+
+  window.aceAdd=function(){
+    const title=document.getElementById('aceTitle').value.trim();
+    if(!title){alert('업무 제목을 입력하세요.');return;}
+    jobs.push({
+      title,
+      owner:document.getElementById('aceOwner').value,
+      progress:0
+    });
+    document.getElementById('aceTitle').value='';
+    save();
   };
 
-  const originalTaskHTML = taskHTML;
-
-  taskHTML = function(t){
-    const p = progress[t.id] || 0;
-
-    return originalTaskHTML(t) + `
-      <div class="card" style="margin:8px 0">
-        <b>업무 진행률 ${p}%</b>
-        <input type="range"
-          min="0" max="100" step="10"
-          value="${p}"
-          onchange="aceProgress(${t.id},this.value)">
-        <label>업무 결과 보고</label>
-        <textarea
-          placeholder="업무 결과 입력"
-          onchange="aceReport(${t.id},this.value)"
-        >${esc(t.result || '')}</textarea>
-      </div>
-    `;
+  window.aceUpdate=function(i,v){
+    jobs[i].progress=Number(v);
+    save();
   };
 
-  window.aceProgress = function(id,value){
-    progress[id] = Number(value);
-    localStorage.setItem(
-      key,JSON.stringify(progress)
-    );
-    render();
-  };
-
-  window.aceReport = function(id,value){
-    const task = state.tasks.find(t=>t.id===id);
-    if(task){
-      task.result = value;
+  window.aceDelete=function(i){
+    if(confirm('이 업무를 삭제할까요?')){
+      jobs.splice(i,1);
       save();
     }
   };
 
-  render();
+  draw();
 })();
 </script>
 
