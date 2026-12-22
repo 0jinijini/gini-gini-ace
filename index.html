@@ -111,4 +111,102 @@ function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'
 render();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
+ 
+<script>
+ 
+(function(){
+  const key = 'gini_ace_progress_02';
+  let progress = JSON.parse(
+    localStorage.getItem(key) || '{}'
+  );
+
+  const panel = document.createElement('div');
+  panel.className = 'section card';
+  panel.innerHTML = `
+    <h2>🤖 AI 직원 업무 현황</h2>
+    <div id="aiStaffStatus"></div>
+  `;
+
+  document.getElementById('dashboard')
+    .appendChild(panel);
+
+  const staff = [
+    'ChatGPT · 총괄기획',
+    'Gemini · 조사분석',
+    'Pickle · 실행운영'
+  ];
+
+  function updateStaff(){
+    const target =
+      document.getElementById('aiStaffStatus');
+
+    target.innerHTML = staff.map(name=>{
+      const jobs = state.tasks.filter(
+        t => t.owner === name
+      );
+
+      const done = jobs.filter(
+        t => t.status === '완료'
+      ).length;
+
+      return `
+        <div class="item">
+          <b>${esc(name)}</b>
+          <p class="muted">
+            배정 ${jobs.length}건 /
+            완료 ${done}건
+          </p>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const oldRender = render;
+
+  render = function(){
+    oldRender();
+    updateStaff();
+  };
+
+  const originalTaskHTML = taskHTML;
+
+  taskHTML = function(t){
+    const p = progress[t.id] || 0;
+
+    return originalTaskHTML(t) + `
+      <div class="card" style="margin:8px 0">
+        <b>업무 진행률 ${p}%</b>
+        <input type="range"
+          min="0" max="100" step="10"
+          value="${p}"
+          onchange="aceProgress(${t.id},this.value)">
+        <label>업무 결과 보고</label>
+        <textarea
+          placeholder="업무 결과 입력"
+          onchange="aceReport(${t.id},this.value)"
+        >${esc(t.result || '')}</textarea>
+      </div>
+    `;
+  };
+
+  window.aceProgress = function(id,value){
+    progress[id] = Number(value);
+    localStorage.setItem(
+      key,JSON.stringify(progress)
+    );
+    render();
+  };
+
+  window.aceReport = function(id,value){
+    const task = state.tasks.find(t=>t.id===id);
+    if(task){
+      task.result = value;
+      save();
+    }
+  };
+
+  render();
+})();
+</script>
+
 </body></html>
