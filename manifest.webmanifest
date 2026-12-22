@@ -1,0 +1,10 @@
+{
+  "name": "GINI GINI ACE",
+  "short_name": "GINI ACE",
+  "description": "GINI GINI ACE company command center MVP",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#102a43",
+  "icons": []
+}

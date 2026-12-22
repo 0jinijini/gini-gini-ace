@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="GINI GINI ACE AI Company command center MVP">
+<link rel="manifest" href="manifest.webmanifest">
+<title>GINI GINI ACE</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--bg:#f3f6fa;--card:#fff;--text:#142536;--muted:#657789;--line:#e4eaf0;--green:#16845b;--amber:#a76508;--red:#b33a3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:22px 18px 20px;border-radius:0 0 22px 22px}
+.brand{font-size:12px;letter-spacing:2px;opacity:.8}.headrow{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:23px;margin:5px 0}.sub{font-size:12px;opacity:.8}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-2px}
+.card,.metric{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 3px 12px #18324a08}
+.metric small{color:var(--muted)}.metric strong{display:block;font-size:24px;margin-top:4px}
+.section{margin-top:20px}.section h2{font-size:16px;margin:0 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dept{padding:13px}.dept b{display:block;margin-bottom:4px}.dept small{color:var(--muted);line-height:1.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:6px 8px}nav button.active{color:var(--blue);font-weight:700}
+button,.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 13px;font-weight:650;font-size:13px;cursor:pointer}
+button.secondary{background:#eaf1f7;color:var(--navy)}button.danger{background:#fff0f0;color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.tag{font-size:10px;padding:4px 7px;border-radius:20px;background:#edf3f8;color:#38536b;white-space:nowrap}
+.tag.pending{background:#fff3df;color:var(--amber)}.tag.done{background:#e5f5ed;color:var(--green)}
+.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d8e1e9;border-radius:10px;font:inherit;background:white;margin:5px 0 10px}
+label{font-size:12px;color:var(--muted);font-weight:650}textarea{min-height:76px;resize:vertical}
+form .actions{margin-top:6px}.notice{background:#fff7e8;border:1px solid #f3dfb7;color:#704c12;border-radius:12px;padding:11px;font-size:12px;line-height:1.5}
+.kpi{font-size:12px;color:var(--muted)}.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#8493a1;font-size:10px;padding:20px}
+@media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="headrow"><div><div class="brand">AI AUTONOMOUS COMPANY</div><h1>GINI GINI ACE</h1><div class="sub">CEO COMMAND CENTER · MVP 0.1</div></div><div style="font-size:30px">✦</div></div>
+</header>
+<main>
+ <section id="dashboard">
+  <div class="metrics">
+   <div class="metric"><small>등록 업무</small><strong id="mTasks">0</strong></div>
+   <div class="metric"><small>진행 중</small><strong id="mProgress">0</strong></div>
+   <div class="metric"><small>승인 대기</small><strong id="mApprovals">0</strong></div>
+   <div class="metric"><small>완료 업무</small><strong id="mDone">0</strong></div>
+  </div>
+  <div class="section"><h2>사업부 현황</h2><div class="grid">
+   <div class="card dept"><b>🤖 A. AI 자동화</b><small>기업 업무 자동화 · AI 도입 지원</small></div>
+   <div class="card dept"><b>🏭 B. 제조 솔루션</b><small>생산관리 · 발주 · 납기 관리</small></div>
+   <div class="card dept"><b>📚 C. 디지털 사업</b><small>리서치 · 콘텐츠 · 디지털 상품</small></div>
+  </div></div>
+  <div class="section card"><div class="row"><h2 style="margin:0">최근 업무</h2><button class="secondary" onclick="showTab('tasks')">전체 보기</button></div><div id="recentTasks"></div></div>
+  <div class="section notice">현재 버전은 스마트폰에서 시험하는 독립형 시제품입니다. 데이터는 이 브라우저에 저장됩니다. 실제 직원 계정, 여러 기기 동기화, AI 자동 실행은 서버와 계정/API 연결 후 활성화해야 합니다.</div>
+ </section>
+ <section id="tasks" class="hidden">
+  <div class="row"><h2>업무 관리</h2><button onclick="openTaskForm()">＋ 업무 등록</button></div>
+  <div id="taskList" class="card"></div>
+  <div id="taskForm" class="card hidden" style="margin-top:12px">
+   <h2>새 업무 등록</h2><form id="newTask">
+    <label>업무명</label><input name="title" required placeholder="예: AI 자동화 상품 조사">
+    <label>담당 사업부</label><select name="dept"><option>A. AI 자동화</option><option>B. 제조 솔루션</option><option>C. 디지털 사업</option><option>본사 경영지원</option></select>
+    <label>담당 AI 직원</label><select name="owner"><option>ChatGPT · 총괄기획</option><option>Gemini · 조사분석</option><option>Pickle · 실행운영</option></select>
+    <label>우선순위</label><select name="priority"><option>보통</option><option>높음</option><option>긴급</option></select>
+    <label>업무 설명</label><textarea name="detail" placeholder="목표와 완료 조건"></textarea>
+    <div class="actions"><button type="submit">업무 저장</button><button type="button" class="secondary" onclick="closeTaskForm()">취소</button></div>
+   </form>
+  </div>
+ </section>
+ <section id="approvals" class="hidden">
+  <h2>대표 승인함</h2><div id="approvalList" class="card"></div>
+  <div class="section notice">결제, 계약, 외부 발송, 공개 게시 등 회사에 영향을 주는 행위는 대표 승인 전 실행하지 않는 것을 원칙으로 합니다.</div>
+ </section>
+ <section id="reports" class="hidden">
+  <h2>경영 보고</h2><div class="card">
+   <div class="row"><b>현재 업무 요약</b><button class="secondary" onclick="exportData()">데이터 백업</button></div>
+   <div id="reportText" style="font-size:13px;line-height:1.8;margin-top:12px"></div>
+  </div>
+  <div class="section card"><b>초기 운영 원칙</b><p class="muted">1) AI는 조사·기획·초안 작성부터 수행한다.<br>2) 비용 지출·계약·외부 공개는 대표 승인을 받는다.<br>3) 사실과 추정, 목표와 실적을 구분해 보고한다.<br>4) 승인되지 않은 자동 실행은 하지 않는다.</p></div>
+ </section>
+ <footer>GINI GINI ACE · Private prototype · 0.1</footer>
+</main>
+<nav>
+ <button class="active" data-tab="dashboard" onclick="showTab('dashboard')">⌂<br>대시보드</button>
+ <button data-tab="tasks" onclick="showTab('tasks')">☷<br>업무</button>
+ <button data-tab="approvals" onclick="showTab('approvals')">✓<br>승인</button>
+ <button data-tab="reports" onclick="showTab('reports')">▤<br>보고서</button>
+</nav>
+<script>
+const KEY='gini_ace_mvp_01';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"tasks":[],"approvals":[]}');
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(t){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render()}
+function openTaskForm(){document.getElementById('taskForm').classList.remove('hidden')}
+function closeTaskForm(){document.getElementById('taskForm').classList.add('hidden')}
+document.getElementById('newTask').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));state.tasks.unshift({id:Date.now(),...d,status:'대기',created:new Date().toLocaleString('ko-KR')});e.target.reset();closeTaskForm();save()});
+function setStatus(id,status){const t=state.tasks.find(x=>x.id===id);if(t){t.status=status;save()}}
+function requestApproval(id){const t=state.tasks.find(x=>x.id===id);if(t&&!state.approvals.some(a=>a.taskId===id&&a.status==='대기'))state.approvals.unshift({id:Date.now(),taskId:id,title:t.title,reason:'대표 검토 요청',status:'대기'});save();showTab('approvals')}
+function decide(id,status){const a=state.approvals.find(x=>x.id===id);if(a){a.status=status;save()}}
+function taskHTML(t){return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="tag ${t.status==='완료'?'done':t.status==='진행 중'?'pending':''}">${esc(t.status)}</span></div><div class="muted">${esc(t.dept)} · ${esc(t.owner)} · 우선순위 ${esc(t.priority)}</div>${t.detail?`<p class="muted">${esc(t.detail)}</p>`:''}<div class="actions"><button class="secondary" onclick="setStatus(${t.id},'진행 중')">진행 시작</button><button class="secondary" onclick="setStatus(${t.id},'완료')">완료</button><button class="secondary" onclick="requestApproval(${t.id})">승인 요청</button></div></div>`}
+function render(){
+ const ts=state.tasks;document.getElementById('mTasks').textContent=ts.length;document.getElementById('mProgress').textContent=ts.filter(t=>t.status==='진행 중').length;document.getElementById('mDone').textContent=ts.filter(t=>t.status==='완료').length;document.getElementById('mApprovals').textContent=state.approvals.filter(a=>a.status==='대기').length;
+ document.getElementById('recentTasks').innerHTML=ts.length?ts.slice(0,3).map(t=>`<div class="item row"><span>${esc(t.title)}</span><span class="tag">${esc(t.status)}</span></div>`).join(''):'<div class="empty">등록된 업무가 없습니다.</div>';
+ document.getElementById('taskList').innerHTML=ts.length?ts.map(taskHTML).join(''):'<div class="empty">첫 업무를 등록해 보세요.</div>';
+ document.getElementById('approvalList').innerHTML=state.approvals.length?state.approvals.map(a=>`<div class="item"><div class="row"><b>${esc(a.title)}</b><span class="tag ${a.status==='대기'?'pending':'done'}">${esc(a.status)}</span></div><p class="muted">${esc(a.reason)}</p>${a.status==='대기'?`<div class="actions"><button onclick="decide(${a.id},'승인')">승인</button><button class="danger" onclick="decide(${a.id},'반려')">반려</button></div>`:''}</div>`).join(''):'<div class="empty">승인 대기 항목이 없습니다.</div>';
+ document.getElementById('reportText').innerHTML=`전체 업무: <b>${ts.length}건</b><br>대기: ${ts.filter(t=>t.status==='대기').length}건<br>진행 중: ${ts.filter(t=>t.status==='진행 중').length}건<br>완료: ${ts.filter(t=>t.status==='완료').length}건<br>대표 승인 대기: ${state.approvals.filter(a=>a.status==='대기').length}건`;
+}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gini-ace-backup.json';a.click();URL.revokeObjectURL(a.href)}
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
