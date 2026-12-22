@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102a43">
-<meta name="description" content="GINI GINI ACE AI Company command center MVP">
+<meta name="description" content="GINI GINI ACE AI Company command center">
 <link rel="manifest" href="manifest.webmanifest">
 <title>GINI GINI ACE</title>
 <style>
@@ -12,31 +12,33 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
 header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:22px 18px 20px;border-radius:0 0 22px 22px}
 .brand{font-size:12px;letter-spacing:2px;opacity:.8}.headrow{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:23px;margin:5px 0}.sub{font-size:12px;opacity:.8}
-main{max-width:760px;margin:auto;padding:14px 14px 90px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-2px}
+main{max-width:760px;margin:auto;padding:14px 14px 96px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-2px}
 .card,.metric{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 3px 12px #18324a08}
 .metric small{color:var(--muted)}.metric strong{display:block;font-size:24px;margin-top:4px}
 .section{margin-top:20px}.section h2{font-size:16px;margin:0 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dept{padding:13px}.dept b{display:block;margin-bottom:4px}.dept small{color:var(--muted);line-height:1.5}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
-nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:6px 8px}nav button.active{color:var(--blue);font-weight:700}
+nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:6px 6px}nav button.active{color:var(--blue);font-weight:700}
 button,.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 13px;font-weight:650;font-size:13px;cursor:pointer}
 button.secondary{background:#eaf1f7;color:var(--navy)}button.danger{background:#fff0f0;color:var(--red)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
 .tag{font-size:10px;padding:4px 7px;border-radius:20px;background:#edf3f8;color:#38536b;white-space:nowrap}
 .tag.pending{background:#fff3df;color:var(--amber)}.tag.done{background:#e5f5ed;color:var(--green)}
 .muted{color:var(--muted);font-size:12px}.hidden{display:none!important}
 input,select,textarea{width:100%;padding:11px;border:1px solid #d8e1e9;border-radius:10px;font:inherit;background:white;margin:5px 0 10px}
 label{font-size:12px;color:var(--muted);font-weight:650}textarea{min-height:76px;resize:vertical}
-form .actions{margin-top:6px}.notice{background:#fff7e8;border:1px solid #f3dfb7;color:#704c12;border-radius:12px;padding:11px;font-size:12px;line-height:1.5}
-.kpi{font-size:12px;color:var(--muted)}.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+.notice{background:#fff7e8;border:1px solid #f3dfb7;color:#704c12;border-radius:12px;padding:11px;font-size:12px;line-height:1.5}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+.staff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.staff{padding:11px;border:1px solid var(--line);border-radius:12px;background:#fafcfe}
 footer{text-align:center;color:#8493a1;font-size:10px;padding:20px}
-@media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.staff-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
- <div class="headrow"><div><div class="brand">AI AUTONOMOUS COMPANY</div><h1>GINI GINI ACE</h1><div class="sub">CEO COMMAND CENTER · MVP 0.1</div></div><div style="font-size:30px">✦</div></div>
+ <div class="headrow"><div><div class="brand">AI AUTONOMOUS COMPANY</div><h1>GINI GINI ACE</h1><div class="sub">CEO COMMAND CENTER · MVP 0.2</div></div><div style="font-size:30px">✦</div></div>
 </header>
 <main>
  <section id="dashboard">
@@ -52,8 +54,9 @@ footer{text-align:center;color:#8493a1;font-size:10px;padding:20px}
    <div class="card dept"><b>📚 C. 디지털 사업</b><small>리서치 · 콘텐츠 · 디지털 상품</small></div>
   </div></div>
   <div class="section card"><div class="row"><h2 style="margin:0">최근 업무</h2><button class="secondary" onclick="showTab('tasks')">전체 보기</button></div><div id="recentTasks"></div></div>
-  <div class="section notice">현재 버전은 스마트폰에서 시험하는 독립형 시제품입니다. 데이터는 이 브라우저에 저장됩니다. 실제 직원 계정, 여러 기기 동기화, AI 자동 실행은 서버와 계정/API 연결 후 활성화해야 합니다.</div>
+  <div class="section notice">브라우저 로컬 저장소 기반 시제품입니다. 공개 저장소에는 API 키나 사내 민감정보를 넣지 마세요.</div>
  </section>
+
  <section id="tasks" class="hidden">
   <div class="row"><h2>업무 관리</h2><button onclick="openTaskForm()">＋ 업무 등록</button></div>
   <div id="taskList" class="card"></div>
@@ -61,37 +64,58 @@ footer{text-align:center;color:#8493a1;font-size:10px;padding:20px}
    <h2>새 업무 등록</h2><form id="newTask">
     <label>업무명</label><input name="title" required placeholder="예: AI 자동화 상품 조사">
     <label>담당 사업부</label><select name="dept"><option>A. AI 자동화</option><option>B. 제조 솔루션</option><option>C. 디지털 사업</option><option>본사 경영지원</option></select>
-    <label>담당 AI 직원</label><select name="owner"><option>ChatGPT · 총괄기획</option><option>Gemini · 조사분석</option><option>Pickle · 실행운영</option></select>
+    <label>담당 AI 직원</label><select name="owner"><option>Gemini · 조사분석</option><option>Pickle · 실행운영</option><option>총괄기획</option></select>
     <label>우선순위</label><select name="priority"><option>보통</option><option>높음</option><option>긴급</option></select>
     <label>업무 설명</label><textarea name="detail" placeholder="목표와 완료 조건"></textarea>
     <div class="actions"><button type="submit">업무 저장</button><button type="button" class="secondary" onclick="closeTaskForm()">취소</button></div>
    </form>
   </div>
  </section>
+
+ <section id="ace02" class="hidden">
+  <h2>🤖 AI 직원 업무 센터 (0.2)</h2>
+  <div class="card">
+   <div class="muted">직원별 담당 건수</div>
+   <div id="aceStaff" class="staff-grid"></div>
+   <h3>새 업무 등록</h3>
+   <input id="aceTitle" placeholder="업무 제목">
+   <select id="aceOwner">
+    <option>AI 총괄기획</option><option>AI 조사분석</option><option>AI 개발</option>
+    <option>AI 마케팅</option><option>AI 사업개발</option><option>AI 재무관리</option>
+   </select>
+   <button type="button" onclick="aceAdd()">업무 등록</button>
+  </div>
+  <div id="aceTasks" class="section"></div>
+ </section>
+
  <section id="approvals" class="hidden">
   <h2>대표 승인함</h2><div id="approvalList" class="card"></div>
-  <div class="section notice">결제, 계약, 외부 발송, 공개 게시 등 회사에 영향을 주는 행위는 대표 승인 전 실행하지 않는 것을 원칙으로 합니다.</div>
+  <div class="section notice">결제, 계약, 외부 발송, 공개 게시 등 회사에 영향을 주는 행위는 대표 승인 전 실행하지 않습니다.</div>
  </section>
+
  <section id="reports" class="hidden">
   <h2>경영 보고</h2><div class="card">
-   <div class="row"><b>현재 업무 요약</b><button class="secondary" onclick="exportData()">데이터 백업</button></div>
+   <div class="row"><b>현재 업무 요약</b><button class="secondary" onclick="exportData()">전체 백업</button></div>
    <div id="reportText" style="font-size:13px;line-height:1.8;margin-top:12px"></div>
   </div>
-  <div class="section card"><b>초기 운영 원칙</b><p class="muted">1) AI는 조사·기획·초안 작성부터 수행한다.<br>2) 비용 지출·계약·외부 공개는 대표 승인을 받는다.<br>3) 사실과 추정, 목표와 실적을 구분해 보고한다.<br>4) 승인되지 않은 자동 실행은 하지 않는다.</p></div>
  </section>
- <footer>GINI GINI ACE · Private prototype · 0.1</footer>
+ <footer>GINI GINI ACE · Private prototype · 0.2</footer>
 </main>
 <nav>
  <button class="active" data-tab="dashboard" onclick="showTab('dashboard')">⌂<br>대시보드</button>
  <button data-tab="tasks" onclick="showTab('tasks')">☷<br>업무</button>
+ <button data-tab="ace02" onclick="showTab('ace02')">🤖<br>AI 0.2</button>
  <button data-tab="approvals" onclick="showTab('approvals')">✓<br>승인</button>
  <button data-tab="reports" onclick="showTab('reports')">▤<br>보고서</button>
 </nav>
 <script>
 const KEY='gini_ace_mvp_01';
+const KEY_02='gini_ace_v02_tasks';
+const STAFF=['AI 총괄기획','AI 조사분석','AI 개발','AI 마케팅','AI 사업개발','AI 재무관리'];
 let state=JSON.parse(localStorage.getItem(KEY)||'{"tasks":[],"approvals":[]}');
-function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+let jobs=JSON.parse(localStorage.getItem(KEY_02)||'[]');
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY_02,JSON.stringify(jobs));render()}
 function showTab(t){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render()}
 function openTaskForm(){document.getElementById('taskForm').classList.remove('hidden')}
 function closeTaskForm(){document.getElementById('taskForm').classList.add('hidden')}
@@ -99,135 +123,29 @@ document.getElementById('newTask').addEventListener('submit',e=>{e.preventDefaul
 function setStatus(id,status){const t=state.tasks.find(x=>x.id===id);if(t){t.status=status;save()}}
 function requestApproval(id){const t=state.tasks.find(x=>x.id===id);if(t&&!state.approvals.some(a=>a.taskId===id&&a.status==='대기'))state.approvals.unshift({id:Date.now(),taskId:id,title:t.title,reason:'대표 검토 요청',status:'대기'});save();showTab('approvals')}
 function decide(id,status){const a=state.approvals.find(x=>x.id===id);if(a){a.status=status;save()}}
+function aceAdd(){const el=document.getElementById('aceTitle');const title=el.value.trim();if(!title)return alert('업무 제목을 입력하세요.');jobs.unshift({title,owner:document.getElementById('aceOwner').value,progress:0});el.value='';save()}
+function aceUpdate(i,v,commit){jobs[i].progress=Number(v);const lbl=document.getElementById('acePct'+i);if(lbl)lbl.textContent=jobs[i].progress+'%';if(commit)localStorage.setItem(KEY_02,JSON.stringify(jobs))}
+function aceDelete(i){if(confirm('이 업무를 삭제할까요?')){jobs.splice(i,1);save()}}
 function taskHTML(t){return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="tag ${t.status==='완료'?'done':t.status==='진행 중'?'pending':''}">${esc(t.status)}</span></div><div class="muted">${esc(t.dept)} · ${esc(t.owner)} · 우선순위 ${esc(t.priority)}</div>${t.detail?`<p class="muted">${esc(t.detail)}</p>`:''}<div class="actions"><button class="secondary" onclick="setStatus(${t.id},'진행 중')">진행 시작</button><button class="secondary" onclick="setStatus(${t.id},'완료')">완료</button><button class="secondary" onclick="requestApproval(${t.id})">승인 요청</button></div></div>`}
 function render(){
- const ts=state.tasks;document.getElementById('mTasks').textContent=ts.length;document.getElementById('mProgress').textContent=ts.filter(t=>t.status==='진행 중').length;document.getElementById('mDone').textContent=ts.filter(t=>t.status==='완료').length;document.getElementById('mApprovals').textContent=state.approvals.filter(a=>a.status==='대기').length;
- document.getElementById('recentTasks').innerHTML=ts.length?ts.slice(0,3).map(t=>`<div class="item row"><span>${esc(t.title)}</span><span class="tag">${esc(t.status)}</span></div>`).join(''):'<div class="empty">등록된 업무가 없습니다.</div>';
+ const ts=state.tasks;
+ const jobsDone=jobs.filter(j=>j.progress>=100).length;
+ const jobsProg=jobs.filter(j=>j.progress>0&&j.progress<100).length;
+ document.getElementById('mTasks').textContent=ts.length+jobs.length;
+ document.getElementById('mProgress').textContent=ts.filter(t=>t.status==='진행 중').length+jobsProg;
+ document.getElementById('mDone').textContent=ts.filter(t=>t.status==='완료').length+jobsDone;
+ document.getElementById('mApprovals').textContent=state.approvals.filter(a=>a.status==='대기').length;
+ const recent=[...ts.slice(0,3).map(t=>`<div class="item row"><span>${esc(t.title)}</span><span class="tag">${esc(t.status)}</span></div>`),...jobs.slice(0,2).map(j=>`<div class="item row"><span>[0.2] ${esc(j.title)}</span><span class="tag">${j.progress}%</span></div>`)].slice(0,3);
+ document.getElementById('recentTasks').innerHTML=recent.length?recent.join(''):'<div class="empty">등록된 업무가 없습니다.</div>';
  document.getElementById('taskList').innerHTML=ts.length?ts.map(taskHTML).join(''):'<div class="empty">첫 업무를 등록해 보세요.</div>';
  document.getElementById('approvalList').innerHTML=state.approvals.length?state.approvals.map(a=>`<div class="item"><div class="row"><b>${esc(a.title)}</b><span class="tag ${a.status==='대기'?'pending':'done'}">${esc(a.status)}</span></div><p class="muted">${esc(a.reason)}</p>${a.status==='대기'?`<div class="actions"><button onclick="decide(${a.id},'승인')">승인</button><button class="danger" onclick="decide(${a.id},'반려')">반려</button></div>`:''}</div>`).join(''):'<div class="empty">승인 대기 항목이 없습니다.</div>';
- document.getElementById('reportText').innerHTML=`전체 업무: <b>${ts.length}건</b><br>대기: ${ts.filter(t=>t.status==='대기').length}건<br>진행 중: ${ts.filter(t=>t.status==='진행 중').length}건<br>완료: ${ts.filter(t=>t.status==='완료').length}건<br>대표 승인 대기: ${state.approvals.filter(a=>a.status==='대기').length}건`;
+ document.getElementById('aceStaff').innerHTML=STAFF.map(s=>`<div class="staff"><b>${s}</b><div class="muted">담당 ${jobs.filter(j=>j.owner===s).length}건</div></div>`).join('');
+ document.getElementById('aceTasks').innerHTML=jobs.length?jobs.map((j,i)=>`<div class="card" style="margin-bottom:10px"><div class="row"><b>${esc(j.title)}</b><span class="tag" id="acePct${i}">${j.progress}%</span></div><div class="muted">${esc(j.owner)}</div><input type="range" min="0" max="100" value="${j.progress}" oninput="aceUpdate(${i},this.value,false)" onchange="aceUpdate(${i},this.value,true)"><button type="button" class="danger" onclick="aceDelete(${i})">삭제</button></div>`).join(''):'<div class="card empty">등록된 0.2 업무가 없습니다.</div>';
+ document.getElementById('reportText').innerHTML=`일반 업무: <b>${ts.length}건</b> (대기 ${ts.filter(t=>t.status==='대기').length} · 진행 ${ts.filter(t=>t.status==='진행 중').length} · 완료 ${ts.filter(t=>t.status==='완료').length})<br>0.2 직원 업무: <b>${jobs.length}건</b> (완료 100%: ${jobsDone}건)<br>대표 승인 대기: <b>${state.approvals.filter(a=>a.status==='대기').length}건</b>`;
 }
-function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gini-ace-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function exportData(){const payload={mvp01:state,mvp02Jobs:jobs,exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gini-ace-backup.json';a.click();URL.revokeObjectURL(a.href)}
 render();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
- 
-
-
-<style>
-#ace02 {
-  margin:20px 0;
-  padding:18px;
-  border:1px solid #888;
-  border-radius:14px;
-}
-#ace02 .staff {
-  padding:12px;
-  margin:10px 0;
-  border:1px solid #888;
-  border-radius:10px;
-}
-#ace02 input,#ace02 select {
-  width:100%;
-  padding:10px;
-  margin:6px 0;
-}
-</style>
-
-<section id="ace02">
-  <h2>🤖 GINI GINI ACE 0.2</h2>
-  <p>AI 직원 업무 관리 센터</p>
-  <div id="aceStaff"></div>
-  <h3>새 업무 등록</h3>
-  <input id="aceTitle" placeholder="업무 제목">
-  <select id="aceOwner">
-    <option>AI 총괄기획</option>
-    <option>AI 조사분석</option>
-    <option>AI 개발</option>
-    <option>AI 마케팅</option>
-    <option>AI 사업개발</option>
-    <option>AI 재무관리</option>
-  </select>
-  <button type="button" onclick="aceAdd()">업무 등록</button>
-  <div id="aceTasks"></div>
-</section>
-
-<script>
-(function(){
-  const key='gini_ace_v02_tasks';
-  let jobs=[];
-  try {
-    jobs=JSON.parse(localStorage.getItem(key)||'[]');
-  } catch(e) {
-    jobs=[];
-  }
-
-  const staff=[
-    'AI 총괄기획','AI 조사분석','AI 개발',
-    'AI 마케팅','AI 사업개발','AI 재무관리'
-  ];
-
-  function save(){
-    localStorage.setItem(key,JSON.stringify(jobs));
-    draw();
-  }
-
-  function draw(){
-    document.getElementById('aceStaff').innerHTML=
-      staff.map(s=>{
-        const n=jobs.filter(j=>j.owner===s).length;
-        return '<div class="staff"><b>'+s+
-          '</b><p>담당 업무 '+n+'건</p></div>';
-      }).join('');
-
-    document.getElementById('aceTasks').innerHTML=
-      jobs.map((j,i)=>`
-        <div class="staff">
-          <b>${escapeText(j.title)}</b>
-          <p>${escapeText(j.owner)}</p>
-          <p>진행률: ${j.progress}%</p>
-          <input type="range" min="0" max="100"
-            value="${j.progress}"
-            onchange="aceUpdate(${i},this.value)">
-          <button type="button"
-            onclick="aceDelete(${i})">삭제</button>
-        </div>
-      `).join('');
-  }
-
-  function escapeText(s){
-    return String(s).replace(/[&<>"']/g,c=>({
-      '&':'&amp;','<':'&lt;','>':'&gt;',
-      '"':'&quot;',"'":'&#39;'
-    }[c]));
-  }
-
-  window.aceAdd=function(){
-    const title=document.getElementById('aceTitle').value.trim();
-    if(!title){alert('업무 제목을 입력하세요.');return;}
-    jobs.push({
-      title,
-      owner:document.getElementById('aceOwner').value,
-      progress:0
-    });
-    document.getElementById('aceTitle').value='';
-    save();
-  };
-
-  window.aceUpdate=function(i,v){
-    jobs[i].progress=Number(v);
-    save();
-  };
-
-  window.aceDelete=function(i){
-    if(confirm('이 업무를 삭제할까요?')){
-      jobs.splice(i,1);
-      save();
-    }
-  };
-
-  draw();
-})();
 </script>
 </body>
 </html>
