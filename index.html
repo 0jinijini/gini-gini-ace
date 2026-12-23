@@ -323,5 +323,97 @@ render=function(){
 
 ceoDashboard03();
 </script>
+  <script>
+(function(){
+  const oldRender = render;
+
+  function aiApprovalPanel(){
+    const area = document.getElementById('ace02');
+    if(!area) return;
+
+    let panel = document.getElementById('aiApproval03');
+    if(panel) panel.remove();
+
+    panel = document.createElement('div');
+    panel.id = 'aiApproval03';
+    panel.style.cssText =
+      'margin:16px 0;padding:15px;background:#fff;'+
+      'border:1px solid #ccc;border-radius:12px;color:#102a43';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'AI 직원 업무 승인 요청';
+    panel.appendChild(heading);
+
+    jobs.forEach((job,index)=>{
+      if(!job.approvalKey03){
+        job.approvalKey03 =
+          'ai03_'+Date.now()+'_'+index+'_'+Math.random();
+      }
+
+      const box = document.createElement('div');
+      box.style.cssText =
+        'padding:12px;margin:8px 0;border:1px solid #ddd;'+
+        'border-radius:8px';
+
+      const title = document.createElement('strong');
+      title.textContent = job.title || 'AI 업무';
+      box.appendChild(title);
+
+      const records = state.approvals.filter(
+        a=>a.aiJobKey03===job.approvalKey03
+      );
+
+      const latest = records[records.length-1];
+
+      const status = document.createElement('p');
+      status.textContent =
+        '대표 승인 상태: '+(latest ? latest.status : '요청 전');
+      box.appendChild(status);
+
+      const btn = document.createElement('button');
+      btn.textContent = '대표 승인 요청';
+      btn.style.cssText =
+        'background:#1565c0;color:white;border:0;'+
+        'padding:10px 16px;border-radius:8px;cursor:pointer';
+
+      if(latest && latest.status==='대기'){
+        btn.disabled = true;
+        btn.textContent = '승인 대기 중';
+      }
+
+      btn.onclick = ()=>{
+        state.approvals.push({
+          id:Date.now(),
+          aiJobKey03:job.approvalKey03,
+          title:job.title || 'AI 업무',
+          reason:'AI 직원 업무 대표 승인 요청',
+          status:'대기'
+        });
+        save();
+        showTab('approvals');
+      };
+
+      box.appendChild(btn);
+      panel.appendChild(box);
+    });
+
+    if(jobs.length===0){
+      const p=document.createElement('p');
+      p.textContent='등록된 AI 업무가 없습니다.';
+      panel.appendChild(p);
+    }
+
+    area.appendChild(panel);
+    localStorage.setItem(KEY_02,JSON.stringify(jobs));
+  }
+
+  render = function(){
+    oldRender();
+    aiApprovalPanel();
+  };
+
+  render();
+})();
+  </script>
 </body>
 </html>
