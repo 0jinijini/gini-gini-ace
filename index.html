@@ -286,6 +286,42 @@ render=function(){
 
 load03();
 </script>
-  
+  <!-- GINI GINI ACE 대표 대시보드 -->
+<section id="ceo03" class="card section">
+<h2>📊 대표 AI 직원 현황</h2>
+<div id="ceoStaff03"></div>
+</section>
+
+<script>
+function ceoDashboard03(){
+ const area=document.getElementById('ceoStaff03');
+ if(!area)return;
+
+ area.innerHTML=STAFF.map(name=>{
+ const list=jobs.filter(j=>j.owner===name);
+ const count=list.length;
+ const avg=count
+ ?Math.round(list.reduce((a,j)=>
+ a+Number(j.progress||0),0)/count):0;
+
+ return `
+ <div class="item">
+ <b>${esc(name)}</b>
+ <p>담당 업무: ${count}건</p>
+ <p>평균 진행률: ${avg}%</p>
+ <progress value="${avg}" max="100"
+ style="width:100%"></progress>
+ </div>`;
+ }).join('');
+}
+
+const previousRender03=render;
+render=function(){
+ previousRender03();
+ ceoDashboard03();
+};
+
+ceoDashboard03();
+</script>
 </body>
 </html>
