@@ -363,11 +363,19 @@ ceoDashboard03();
         a=>a.aiJobKey03===job.approvalKey03
       );
 
-      const latest = records[records.length-1];
+    const latest = records.length
+  ? records[records.length-1]
+  : null;
 
-      const status = document.createElement('p');
-      status.textContent =
-        '대표 승인 상태: '+(latest ? latest.status : '요청 전');
+const status = document.createElement('p');
+status.textContent =
+  '대표 승인 상태: ' +
+  (latest ? latest.status : '요청 전');
+
+if(latest){
+  job.approvalStatus03 = latest.status;
+  job.approvalUpdated03 = latest.id;
+}
       box.appendChild(status);
 
       const btn = document.createElement('button');
