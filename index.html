@@ -160,5 +160,132 @@ function exportData(){const payload={mvp01:state,mvp02Jobs:jobs,exportedAt:new D
 render();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
+  <!-- GINI GINI ACE 0.3 -->
+<div id="ace03" style="margin:15px;padding:15px;border:1px solid #1769aa;border-radius:15px;background:white;color:#142536">
+
+<h2>🤖 AI 업무관리 0.3</h2>
+
+<label>업무 제목</label>
+<input id="recommendTitle" placeholder="업무 제목 입력">
+
+<button type="button" onclick="recommendStaff()">
+AI 담당자 추천
+</button>
+
+<p id="recommendResult"></p>
+
+<hr>
+
+<h3>업무 상태 및 결과 보고</h3>
+
+<label>업무 선택</label>
+<select id="job03"></select>
+
+<label>업무 상태</label>
+<select id="status03">
+<option>대기</option>
+<option>진행</option>
+<option>보류</option>
+<option>완료</option>
+</select>
+
+<label>결과 보고서</label>
+<textarea id="report03"
+placeholder="업무 결과를 입력하세요"></textarea>
+
+<button type="button" onclick="save03()">
+상태 및 보고서 저장
+</button>
+
+<p id="message03"></p>
+
+</div>
+
+<script>
+document.getElementById('ace02')
+.appendChild(document.getElementById('ace03'));
+
+function recommendStaff(){
+ const t=document.getElementById('recommendTitle').value.trim();
+ let s='AI 총괄기획';
+
+ if(!t){
+ alert('업무 제목을 입력하세요.');
+ return;
+ }
+
+ if(/조사|분석|시장|자료/.test(t))
+ s='AI 조사분석';
+ else if(/개발|코딩|프로그램|앱/.test(t))
+ s='AI 개발';
+ else if(/마케팅|광고|홍보/.test(t))
+ s='AI 마케팅';
+ else if(/재무|비용|회계|예산/.test(t))
+ s='AI 재무관리';
+ else if(/사업|영업|고객/.test(t))
+ s='AI 사업개발';
+
+ document.getElementById('recommendResult')
+ .textContent='추천 담당자: '+s;
+}
+
+function load03(){
+ const sel=document.getElementById('job03');
+ sel.innerHTML='';
+
+ jobs.forEach((j,i)=>{
+ const o=document.createElement('option');
+ o.value=i;
+ o.textContent=j.title;
+ sel.appendChild(o);
+ });
+
+ read03();
+}
+
+function read03(){
+ const i=document.getElementById('job03').value;
+ const j=jobs[i];
+
+ document.getElementById('status03').value=
+ j?.status03||'대기';
+
+ document.getElementById('report03').value=
+ j?.report03||'';
+}
+
+function save03(){
+ const i=document.getElementById('job03').value;
+
+ if(!jobs[i]){
+ alert('업무를 먼저 등록하세요.');
+ return;
+ }
+
+ jobs[i].status03=
+ document.getElementById('status03').value;
+
+ jobs[i].report03=
+ document.getElementById('report03').value;
+
+ save();
+
+ document.getElementById('message03')
+ .textContent='저장 완료';
+}
+
+document.getElementById('job03')
+.addEventListener('change',read03);
+
+const oldRender03=render;
+
+render=function(){
+ oldRender03();
+ load03();
+};
+
+load03();
+</script>
+  
 </body>
 </html>
