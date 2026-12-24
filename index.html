@@ -423,5 +423,90 @@ if(latest){
   render();
 })();
   </script>
+  <script>
+(function(){
+  const previousRender04 = render;
+
+  function executionPanel04(){
+    const area = document.getElementById('ace02');
+    if(!area) return;
+
+    const old = document.getElementById('execute04');
+    if(old) old.remove();
+
+    const panel = document.createElement('div');
+    panel.id = 'execute04';
+    panel.style.cssText =
+      'padding:16px;margin:16px 0;border:1px solid #888;border-radius:12px';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'AI 업무 실행 v0.4';
+    panel.appendChild(heading);
+
+    jobs.forEach(job=>{
+      const records = state.approvals.filter(
+        a=>job.approvalKey03 &&
+        a.aiJobKey03===job.approvalKey03
+      );
+
+      const latest = records[records.length-1];
+
+      const approved = latest &&
+        ['승인','승인완료'].includes(latest.status);
+
+      const box = document.createElement('div');
+      box.style.cssText =
+        'padding:12px;margin:10px 0;border:1px solid #888;border-radius:8px';
+
+      const title = document.createElement('strong');
+      title.textContent = job.title;
+      box.appendChild(title);
+
+      const btn = document.createElement('button');
+      btn.textContent = '업무 실행 테스트';
+      btn.disabled = !approved;
+
+      btn.style.cssText =
+        'display:block;margin:12px 0;padding:10px;border-radius:8px';
+
+      btn.onclick = ()=>{
+        if(!approved) return;
+
+        job.execution04 = {
+          status:'실행완료',
+          approvalId:latest.id,
+          time:new Date().toLocaleString('ko-KR'),
+          report:'승인된 업무의 실행 테스트가 완료되었습니다.'
+        };
+
+        save();
+      };
+
+      box.appendChild(btn);
+
+      const result = document.createElement('p');
+
+      result.textContent =
+        job.execution04
+        ? job.execution04.report
+        : approved
+          ? '실행 가능'
+          : '대표 승인 필요';
+
+      box.appendChild(result);
+      panel.appendChild(box);
+    });
+
+    area.appendChild(panel);
+  }
+
+  render = function(){
+    previousRender04();
+    executionPanel04();
+  };
+
+  render();
+})();
+  </script>
 </body>
 </html>
