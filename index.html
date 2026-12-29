@@ -202,6 +202,8 @@ function aceAdd(){const el=document.getElementById('aceTitle');const title=el.va
 function aceUpdate(i,v,commit){jobs[i].progress=Number(v);const lbl=document.getElementById('acePct'+i);if(lbl)lbl.textContent=jobs[i].progress+'%';if(commit)localStorage.setItem(KEY_02,JSON.stringify(jobs))}
 function aceDelete(i){if(confirm('이 업무를 삭제할까요?')){jobs.splice(i,1);save()}}
 
+  const API_URL = "https://gini-gini-ace-api.hyjyoung1.workers.dev";
+
 function taskHTML(t){return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="tag ${t.status==='완료'?'done':t.status==='진행 중'?'pending':''}">${esc(t.status)}</span></div><div class="muted">${esc(t.dept)} · ${esc(t.owner)} · 우선순위 ${esc(t.priority)}</div>${t.detail?`<p class="muted">${esc(t.detail)}</p>`:''}<div class="actions"><button class="secondary" onclick="setStatus(${t.id},'진행 중')">진행 시작</button><button class="secondary" onclick="setStatus(${t.id},'완료')">완료</button><button class="secondary" onclick="requestApproval(${t.id})">승인 요청</button><button class="danger" onclick="deleteTask(${t.id})">삭제</button></div></div>`}
 
 function render(){
