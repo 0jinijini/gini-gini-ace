@@ -188,12 +188,21 @@ document.getElementById('newTask').addEventListener('submit',async e=>{
 });
 
 function setStatus(id,status){const t=state.tasks.find(x=>x.id===id);if(t){t.status=status;save()}}
+  function deleteTask(id){
+  if(!confirm('이 업무를 정말 삭제할까요?'))return;
+  state.tasks=state.tasks.filter(t=>t.id!==id);
+  state.approvals=state.approvals.filter(a=>a.taskId!==id);
+  save();
+  alert('업무가 삭제되었습니다.');
+  }
 function requestApproval(id){const t=state.tasks.find(x=>x.id===id);if(t&&!state.approvals.some(a=>a.taskId===id&&a.status==='대기'))state.approvals.unshift({id:Date.now(),taskId:id,title:t.title,reason:'대표 검토 요청',status:'대기'});save();showTab('approvals')}
 function decide(id,status){const a=state.approvals.find(x=>x.id===id);if(a){a.status=status;save()}}
 function aceAdd(){const el=document.getElementById('aceTitle');const title=el.value.trim();if(!title)return alert('업무 제목을 입력하세요.');jobs.unshift({title,owner:document.getElementById('aceOwner').value,progress:0});el.value='';save()}
 function aceUpdate(i,v,commit){jobs[i].progress=Number(v);const lbl=document.getElementById('acePct'+i);if(lbl)lbl.textContent=jobs[i].progress+'%';if(commit)localStorage.setItem(KEY_02,JSON.stringify(jobs))}
 function aceDelete(i){if(confirm('이 업무를 삭제할까요?')){jobs.splice(i,1);save()}}
-function taskHTML(t){return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="tag ${t.status==='완료'?'done':t.status==='진행 중'?'pending':''}">${esc(t.status)}</span></div><div class="muted">${esc(t.dept)} · ${esc(t.owner)} · 우선순위 ${esc(t.priority)}</div>${t.detail?`<p class="muted">${esc(t.detail)}</p>`:''}<div class="actions"><button class="secondary" onclick="setStatus(${t.id},'진행 중')">진행 시작</button><button class="secondary" onclick="setStatus(${t.id},'완료')">완료</button><button class="secondary" onclick="requestApproval(${t.id})">승인 요청</button></div></div>`}
+
+function taskHTML(t){return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="tag ${t.status==='완료'?'done':t.status==='진행 중'?'pending':''}">${esc(t.status)}</span></div><div class="muted">${esc(t.dept)} · ${esc(t.owner)} · 우선순위 ${esc(t.priority)}</div>${t.detail?`<p class="muted">${esc(t.detail)}</p>`:''}<div class="actions"><button class="secondary" onclick="setStatus(${t.id},'진행 중')">진행 시작</button><button class="secondary" onclick="setStatus(${t.id},'완료')">완료</button><button class="secondary" onclick="requestApproval(${t.id})">승인 요청</button><button class="danger" onclick="deleteTask(${t.id})">삭제</button></div></div>`}
+
 function render(){
  const ts=state.tasks;
  const jobsDone=jobs.filter(j=>j.progress>=100).length;
