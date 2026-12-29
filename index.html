@@ -132,7 +132,61 @@ function save(){localStorage.setItem(KEY,JSON.stringify(state));localStorage.set
 function showTab(t){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render()}
 function openTaskForm(){document.getElementById('taskForm').classList.remove('hidden')}
 function closeTaskForm(){document.getElementById('taskForm').classList.add('hidden')}
-document.getElementById('newTask').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));state.tasks.unshift({id:Date.now(),...d,status:'대기',created:new Date().toLocaleString('ko-KR')});e.target.reset();closeTaskForm();save()});
+
+document.getElementById('newTask').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const taskText=[d.title,d.detail].filter(Boolean).join(' ');
+
+  try {
+    const response=await fetch('https://gini-gini-ace-api.hyjyoung1.workers.dev/api/ai',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({task:taskText})
+    });
+
+    const result=await response.json();
+
+    if(result.success){
+      d.dept=result.department;
+      d.owner=result.assignedStaff;
+      d.priority=result.priority;
+    }
+    
+    const task={
+      id:Date.now(),
+      ...d,
+      status:'대기',
+      created:new Date().toLocaleString('ko-KR'),
+      aiAnalysis:result.success?result:null
+    };
+
+    state.tasks.unshift(task);
+
+    if(result.success&&result.approvalRequired){
+      state.approvals.unshift({
+        id:Date.now()+1,
+        taskId:task.id,
+        title:task.title,
+        reason:result.approvalMessage,
+        status:'대기'
+      });
+    }
+
+    e.target.reset();
+    closeTaskForm();
+    save();
+
+    alert(result.success
+      ?'서버 분석 완료! 담당 AI 직원이 배정되었습니다.'
+      :'업무가 등록되었습니다. 서버 분석은 실패했습니다.'
+    );
+
+  } catch(error) {
+    alert('서버 연결 실패: '+error.message);
+  }
+});
+
 function setStatus(id,status){const t=state.tasks.find(x=>x.id===id);if(t){t.status=status;save()}}
 function requestApproval(id){const t=state.tasks.find(x=>x.id===id);if(t&&!state.approvals.some(a=>a.taskId===id&&a.status==='대기'))state.approvals.unshift({id:Date.now(),taskId:id,title:t.title,reason:'대표 검토 요청',status:'대기'});save();showTab('approvals')}
 function decide(id,status){const a=state.approvals.find(x=>x.id===id);if(a){a.status=status;save()}}
