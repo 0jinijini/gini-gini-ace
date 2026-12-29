@@ -126,6 +126,7 @@ const KEY='gini_ace_mvp_01';
 const KEY_02='gini_ace_v02_tasks';
 const STAFF=['AI 총괄기획','AI 조사분석','AI 개발','AI 마케팅','AI 사업개발','AI 재무관리'];
 let state=JSON.parse(localStorage.getItem(KEY)||'{"tasks":[],"approvals":[]}');
+  state.reports=state.reports||[];
 let jobs=JSON.parse(localStorage.getItem(KEY_02)||'[]');
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY_02,JSON.stringify(jobs));render()}
