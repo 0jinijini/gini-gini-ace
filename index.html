@@ -46,7 +46,7 @@ footer{text-align:center;color:#8493a1;font-size:10px;padding:20px}
   appearance: auto;
   -webkit-appearance: slider-horizontal;
 }
- @media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.staff-grid{grid-template-columns:repeat(3,1fr)}}
+ @media(min-width:6a00px){.metrics{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.staff-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -110,6 +110,10 @@ footer{text-align:center;color:#8493a1;font-size:10px;padding:20px}
   <h2>경영 보고</h2><div class="card">
    <div class="row"><b>현재 업무 요약</b><button class="secondary" onclick="exportData()">전체 백업</button></div>
    <div id="reportText" style="font-size:13px;line-height:1.8;margin-top:12px"></div>
+      <div class="section">
+    <h3>AI 직원 실행 결과 보고서</h3>
+    <div id="executionReports"></div>
+      </div> 
   </div>
  </section>
  <footer>GINI GINI ACE · Private prototype · 0.2</footer>
@@ -203,9 +207,51 @@ function aceUpdate(i,v,commit){jobs[i].progress=Number(v);const lbl=document.get
 function aceDelete(i){if(confirm('이 업무를 삭제할까요?')){jobs.splice(i,1);save()}}
 
   const API_URL = "https://gini-gini-ace-api.hyjyoung1.workers.dev";
+async function executeTask(id){
+  const t=state.tasks.find(x=>x.id===id);
+  if(!t)return;
 
-function taskHTML(t){return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="tag ${t.status==='완료'?'done':t.status==='진행 중'?'pending':''}">${esc(t.status)}</span></div><div class="muted">${esc(t.dept)} · ${esc(t.owner)} · 우선순위 ${esc(t.priority)}</div>${t.detail?`<p class="muted">${esc(t.detail)}</p>`:''}<div class="actions"><button class="secondary" onclick="setStatus(${t.id},'진행 중')">진행 시작</button><button class="secondary" onclick="setStatus(${t.id},'완료')">완료</button><button class="secondary" onclick="requestApproval(${t.id})">승인 요청</button><button class="danger" onclick="deleteTask(${t.id})">삭제</button></div></div>`}
+  if(state.approvals.some(a=>a.taskId===id)){
+    alert("승인 관련 업무는 대표 검토가 필요합니다.");
+    return;
+  }
 
+  if(/결제|송금|계약|구매|외부\s*전송|발송|공개\s*게시|삭제/.test(
+    t.title+" "+(t.detail||"")
+  )){
+    alert("대표 승인 대상 업무입니다.");
+    return;
+  }
+
+  try{
+    const res=await fetch(API_URL+"/api/execute",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        task:t.title+" "+(t.detail||""),
+        assignedStaff:t.owner,
+        department:t.dept
+      })
+    });
+
+    const data=await res.json();
+
+    if(!res.ok||!data.success||!data.report)
+      throw new Error("실행 실패");
+
+    state.reports=state.reports||[];
+    state.reports.unshift({
+      ...data.report,
+      taskId:id
+    });
+
+    save();
+    alert("업무 실행 보고서 저장 완료!");
+  }catch(e){
+    alert("서버 연결 또는 실행에 실패했습니다.");
+  }
+}
+function taskHTML(t){return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="tag ${t.status==='완료'?'done':t.status==='진행 중'?'pending':''}">${esc(t.status)}</span></div><div class="muted">${esc(t.dept)} · ${esc(t.owner)} · 우선순위 ${esc(t.priority)}</div>${t.detail?`<p class="muted">${esc(t.detail)}</p>`:''}<div class="actions"><button onclick="executeTask(${t.id})">AI 직원 실행</button><button class="secondary" onclick="setStatus(${t.id},'진행 중')">진행 시작</button><button class="secondary" onclick="setStatus(${t.id},'완료')">완료</button><button class="secondary" onclick="requestApproval(${t.id})">승인 요청</button><button class="danger" onclick="deleteTask(${t.id})">삭제</button></div></div>`}
 function render(){
  const ts=state.tasks;
  const jobsDone=jobs.filter(j=>j.progress>=100).length;
@@ -221,6 +267,29 @@ function render(){
  document.getElementById('aceStaff').innerHTML=STAFF.map(s=>`<div class="staff"><b>${s}</b><div class="muted">담당 ${jobs.filter(j=>j.owner===s).length}건</div></div>`).join('');
  document.getElementById('aceTasks').innerHTML=jobs.length?jobs.map((j,i)=>`<div class="card" style="margin-bottom:10px"><div class="row"><b>${esc(j.title)}</b><span class="tag" id="acePct${i}">${j.progress}%</span></div><div class="muted">${esc(j.owner)}</div><input type="range" min="0" max="100" value="${j.progress}" oninput="aceUpdate(${i},this.value,false)" onchange="aceUpdate(${i},this.value,true)"><button type="button" class="danger" onclick="aceDelete(${i})">삭제</button></div>`).join(''):'<div class="card empty">등록된 0.2 업무가 없습니다.</div>';
  document.getElementById('reportText').innerHTML=`일반 업무: <b>${ts.length}건</b> (대기 ${ts.filter(t=>t.status==='대기').length} · 진행 ${ts.filter(t=>t.status==='진행 중').length} · 완료 ${ts.filter(t=>t.status==='완료').length})<br>0.2 직원 업무: <b>${jobs.length}건</b> (완료 100%: ${jobsDone}건)<br>대표 승인 대기: <b>${state.approvals.filter(a=>a.status==='대기').length}건</b>`;
+ const reports=state.reports||[];
+
+ document.getElementById('executionReports').innerHTML=
+ reports.length
+ ? reports.map(r=>`
+   <div class="item">
+    <b>${esc(r.task||'업무')}</b>
+    <div class="muted">
+     ${esc(r.assignedStaff||'담당자 미지정')}
+     · ${esc(r.department||'')}
+    </div>
+    <p>${esc(r.result||'결과 없음')}</p>
+    <div class="muted">
+     ${esc(r.completedAt||'')}
+    </div>
+    <details>
+     <summary>보고서 상세 보기</summary>
+     <p>${(r.findings||[]).map(x=>esc(x)).join('<br>')}</p>
+     <p>${esc(r.followUp||'후속 조치 없음')}</p>
+    </details>
+   </div>
+ `).join('')
+ : '<div class="empty">아직 실행 결과 보고서가 없습니다.</div>';
 }
 function exportData(){const payload={mvp01:state,mvp02Jobs:jobs,exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gini-ace-backup.json';a.click();URL.revokeObjectURL(a.href)}
 render();
