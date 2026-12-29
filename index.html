@@ -222,12 +222,16 @@ async function executeTask(id){
   }
 
 
-  if(/결제|송금|계약|구매|외부\s*전송|발송|공개\s*게시|삭제/.test(
-    t.title+" "+(t.detail||"")
-  )){
-    alert("대표 승인 대상 업무입니다.");
+  
+  if(
+    /결제|송금|계약|구매|외부\s*전송|발송|공개\s*게시|삭제/.test(
+      t.title+" "+(t.detail||"")
+    ) && (!approval || approval.status!=='승인')
+  ){
+    alert("대표 승인이 필요한 업무입니다.");
     return;
   }
+
 
   try{
     const res=await fetch(API_URL+"/api/execute",{
