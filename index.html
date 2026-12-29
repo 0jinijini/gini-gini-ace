@@ -211,10 +211,16 @@ async function executeTask(id){
   const t=state.tasks.find(x=>x.id===id);
   if(!t)return;
 
-  if(state.approvals.some(a=>a.taskId===id)){
-    alert("승인 관련 업무는 대표 검토가 필요합니다.");
+  
+  const approval=state.approvals.find(a=>a.taskId===id);
+
+  if(approval && approval.status!=='승인'){
+    alert(approval.status==='반려'
+      ?'반려된 업무는 실행할 수 없습니다.'
+      :'대표 승인 대기 중인 업무입니다.');
     return;
   }
+
 
   if(/결제|송금|계약|구매|외부\s*전송|발송|공개\s*게시|삭제/.test(
     t.title+" "+(t.detail||"")
