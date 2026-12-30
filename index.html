@@ -144,7 +144,7 @@ document.getElementById('newTask').addEventListener('submit',async e=>{
   const taskText=[d.title,d.detail].filter(Boolean).join(' ');
 
   try {
-    const response=await fetch('https://gini-gini-ace-test.hyjyoung1.workers.dev/api/ai',{
+    const response=await fetch('https://gini-gini-ace-api.hyjyoung1.workers.dev/api/ai',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({task:taskText})
@@ -206,7 +206,7 @@ function aceAdd(){const el=document.getElementById('aceTitle');const title=el.va
 function aceUpdate(i,v,commit){jobs[i].progress=Number(v);const lbl=document.getElementById('acePct'+i);if(lbl)lbl.textContent=jobs[i].progress+'%';if(commit)localStorage.setItem(KEY_02,JSON.stringify(jobs))}
 function aceDelete(i){if(confirm('이 업무를 삭제할까요?')){jobs.splice(i,1);save()}}
 
-  const API_URL = "https://gini-gini-ace-test.hyjyoung1.workers.dev";
+  const API_URL = "https://gini-gini-ace-api.hyjyoung1.workers.dev";
 async function executeTask(id){
   const t=state.tasks.find(x=>x.id===id);
   if(!t)return;
