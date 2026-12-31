@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="GINI GINI ACE AI Company command center">
+<link rel="manifest" href="manifest.webmanifest">
+<title>GINI GINI ACE</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--bg:#f3f6fa;--card:#fff;--text:#142536;--muted:#657789;--line:#e4eaf0;--green:#16845b;--amber:#a76508;--red:#b33a3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:22px 18px 20px;border-radius:0 0 22px 22px}
+.brand{font-size:12px;letter-spacing:2px;opacity:.8}.headrow{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:23px;margin:5px 0}.sub{font-size:12px;opacity:.8}
+main{max-width:760px;margin:auto;padding:14px 14px 96px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-2px}
+.card,.metric{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 3px 12px #18324a08}
+.metric small{color:var(--muted)}.metric strong{display:block;font-size:24px;margin-top:4px}
+.section{margin-top:20px}.section h2{font-size:16px;margin:0 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dept{padding:13px}.dept b{display:block;margin-bottom:4px}.dept small{color:var(--muted);line-height:1.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:6px 6px}nav button.active{color:var(--blue);font-weight:700}
+button,.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 13px;font-weight:650;font-size:13px;cursor:pointer}
+button.secondary{background:#eaf1f7;color:var(--navy)}button.danger{background:#fff0f0;color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.tag{font-size:10px;padding:4px 7px;border-radius:20px;background:#edf3f8;color:#38536b;white-space:nowrap}
+.tag.pending{background:#fff3df;color:var(--amber)}.tag.done{background:#e5f5ed;color:var(--green)}
+.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d8e1e9;border-radius:10px;font:inherit;background:white;margin:5px 0 10px}
+label{font-size:12px;color:var(--muted);font-weight:650}textarea{min-height:76px;resize:vertical}
+.notice{background:#fff7e8;border:1px solid #f3dfb7;color:#704c12;border-radius:12px;padding:11px;font-size:12px;line-height:1.5}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+.staff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.staff{padding:11px;border:1px solid var(--line);border-radius:12px;background:#fafcfe}
+footer{text-align:center;color:#8493a1;font-size:10px;padding:20px}
+/* 0.2 진행률 슬라이더 표시 보정 */
+#aceTasks input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  margin: 12px 0;
+  border: 0;
+  background: transparent;
+  accent-color: #1769aa;
+  appearance: auto;
+  -webkit-appearance: slider-horizontal;
+}
+ @media(min-width:6a00px){.metrics{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.staff-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="headrow"><div><div class="brand">AI AUTONOMOUS COMPANY</div><h1>GINI GINI ACE</h1><div class="sub">CEO COMMAND CENTER · MVP 0.2</div></div><div style="font-size:30px">✦</div></div>
+</header>
+<main>
+ <section id="dashboard">
+  <div class="metrics">
+   <div class="metric"><small>등록 업무</small><strong id="mTasks">0</strong></div>
+   <div class="metric"><small>진행 중</small><strong id="mProgress">0</strong></div>
+   <div class="metric"><small>승인 대기</small><strong id="mApprovals">0</strong></div>
+   <div class="metric"><small>완료 업무</small><strong id="mDone">0</strong></div>
+  </div>
+  <div class="section"><h2>사업부 현황</h2><div class="grid">
+   <div class="card dept"><b>🤖 A. AI 자동화</b><small>기업 업무 자동화 · AI 도입 지원</small></div>
+   <div class="card dept"><b>🏭 B. 제조 솔루션</b><small>생산관리 · 발주 · 납기 관리</small></div>
+   <div class="card dept"><b>📚 C. 디지털 사업</b><small>리서치 · 콘텐츠 · 디지털 상품</small></div>
+  </div></div>
+  <div class="section card"><div class="row"><h2 style="margin:0">최근 업무</h2><button class="secondary" onclick="showTab('tasks')">전체 보기</button></div><div id="recentTasks"></div></div>
+  <div class="section notice">브라우저 로컬 저장소 기반 시제품입니다. 공개 저장소에는 API 키나 사내 민감정보를 넣지 마세요.</div>
+ </section>
+
+ <section id="tasks" class="hidden">
+  <div class="row"><h2>업무 관리</h2><button onclick="openTaskForm()">＋ 업무 등록</button></div>
+  <div id="taskList" class="card"></div>
+  <div id="taskForm" class="card hidden" style="margin-top:12px">
+   <h2>새 업무 등록</h2><form id="newTask">
+    <label>업무명</label><input name="title" required placeholder="예: AI 자동화 상품 조사">
+    <label>담당 사업부</label><select name="dept"><option>A. AI 자동화</option><option>B. 제조 솔루션</option><option>C. 디지털 사업</option><option>본사 경영지원</option></select>
+    <label>담당 AI 직원</label><select name="owner"><option>Gemini · 조사분석</option><option>Pickle · 실행운영</option><option>총괄기획</option></select>
+    <label>우선순위</label><select name="priority"><option>보통</option><option>높음</option><option>긴급</option></select>
+    <label>업무 설명</label><textarea name="detail" placeholder="목표와 완료 조건"></textarea>
+    <div class="actions"><button type="submit">업무 저장</button><button type="button" class="secondary" onclick="closeTaskForm()">취소</button></div>
+   </form>
+  </div>
+ </section>
+
+ <section id="ace02" class="hidden">
+  <h2>🤖 AI 직원 업무 센터 (0.2)</h2>
+  <div class="card">
+   <div class="muted">직원별 담당 건수</div>
+   <div id="aceStaff" class="staff-grid"></div>
+   <h3>새 업무 등록</h3>
+   <input id="aceTitle" placeholder="업무 제목">
+   <select id="aceOwner">
+    <option>AI 총괄기획</option><option>AI 조사분석</option><option>AI 개발</option>
+    <option>AI 마케팅</option><option>AI 사업개발</option><option>AI 재무관리</option>
+   </select>
+   <button type="button" onclick="aceAdd()">업무 등록</button>
+  </div>
+  <div id="aceTasks" class="section"></div>
+ </section>
+
+ <section id="approvals" class="hidden">
+  <h2>대표 승인함</h2><div id="approvalList" class="card"></div>
+  <div class="section notice">결제, 계약, 외부 발송, 공개 게시 등 회사에 영향을 주는 행위는 대표 승인 전 실행하지 않습니다.</div>
+ </section>
+
+ <section id="reports" class="hidden">
+  <h2>경영 보고</h2><div class="card">
+   <div class="row"><b>현재 업무 요약</b><button class="secondary" onclick="exportData()">전체 백업</button></div>
+   <div id="reportText" style="font-size:13px;line-height:1.8;margin-top:12px"></div>
+      <div class="section">
+    <h3>AI 직원 실행 결과 보고서</h3>
+    <div id="executionReports"></div>
+      </div> 
+  </div>
+ </section>
+ <footer>GINI GINI ACE · Private prototype · 0.2</footer>
+</main>
+<nav>
+ <button class="active" data-tab="dashboard" onclick="showTab('dashboard')">⌂<br>대시보드</button>
+ <button data-tab="tasks" onclick="showTab('tasks')">☷<br>업무</button>
+ <button data-tab="ace02" onclick="showTab('ace02')">🤖<br>AI 0.2</button>
+ <button data-tab="approvals" onclick="showTab('approvals')">✓<br>승인</button>
+ <button data-tab="reports" onclick="showTab('reports')">▤<br>보고서</button>
+</nav>
+<script>
+const KEY='gini_ace_mvp_01';
+const KEY_02='gini_ace_v02_tasks';
+const STAFF=['AI 총괄기획','AI 조사분석','AI 개발','AI 마케팅','AI 사업개발','AI 재무관리'];
+let state=JSON.parse(localStorage.getItem(KEY)||'{"tasks":[],"approvals":[]}');
+  state.reports=state.reports||[];
+let jobs=JSON.parse(localStorage.getItem(KEY_02)||'[]');
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY_02,JSON.stringify(jobs));render()}
+function showTab(t){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render()}
+function openTaskForm(){document.getElementById('taskForm').classList.remove('hidden')}
+function closeTaskForm(){document.getElementById('taskForm').classList.add('hidden')}
+
+document.getElementById('newTask').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const taskText=[d.title,d.detail].filter(Boolean).join(' ');
+
+  try {
+    const response=await fetch('https://gini-gini-ace-api.hyjyoung1.workers.dev/api/ai',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({task:taskText})
+    });
+
+    const result=await response.json();
+
+    if(result.success){
+      d.dept=result.department;
+      d.owner=result.assignedStaff;
+      d.priority=result.priority;
+    }
+    
+    const task={
+      id:Date.now(),
+      ...d,
+      status:'대기',
+      created:new Date().toLocaleString('ko-KR'),
+      aiAnalysis:result.success?result:null
+    };
+
+    state.tasks.unshift(task);
+
+    if(result.success&&result.approvalRequired){
+      state.approvals.unshift({
+        id:Date.now()+1,
+        taskId:task.id,
+        title:task.title,
+        reason:result.approvalMessage,
+        status:'대기'
+      });
+    }
+
+    e.target.reset();
+    closeTaskForm();
+    save();
+
+    alert(result.success
+      ?'서버 분석 완료! 담당 AI 직원이 배정되었습니다.'
+      :'업무가 등록되었습니다. 서버 분석은 실패했습니다.'
+    );
+
+  } catch(error) {
+    alert('서버 연결 실패: '+error.message);
+  }
+});
+
+function setStatus(id,status){const t=state.tasks.find(x=>x.id===id);if(t){t.status=status;save()}}
+  function deleteTask(id){
+  if(!confirm('이 업무를 정말 삭제할까요?'))return;
+  state.tasks=state.tasks.filter(t=>t.id!==id);
+  state.approvals=state.approvals.filter(a=>a.taskId!==id);
+  save();
+  alert('업무가 삭제되었습니다.');
+  }
+function requestApproval(id){const t=state.tasks.find(x=>x.id===id);if(t&&!state.approvals.some(a=>a.taskId===id&&a.status==='대기'))state.approvals.unshift({id:Date.now(),taskId:id,title:t.title,reason:'대표 검토 요청',status:'대기'});save();showTab('approvals')}
+function decide(id,status){const a=state.approvals.find(x=>x.id===id);if(a){a.status=status;save()}}
+function aceAdd(){const el=document.getElementById('aceTitle');const title=el.value.trim();if(!title)return alert('업무 제목을 입력하세요.');jobs.unshift({title,owner:document.getElementById('aceOwner').value,progress:0});el.value='';save()}
+function aceUpdate(i,v,commit){jobs[i].progress=Number(v);const lbl=document.getElementById('acePct'+i);if(lbl)lbl.textContent=jobs[i].progress+'%';if(commit)localStorage.setItem(KEY_02,JSON.stringify(jobs))}
+function aceDelete(i){if(confirm('이 업무를 삭제할까요?')){jobs.splice(i,1);save()}}
+
+  const API_URL = "https://gini-gini-ace-api.hyjyoung1.workers.dev";
+async function executeTask(id){
+  const t=state.tasks.find(x=>x.id===id);
+  if(!t)return;
+
+  
+  const approval=state.approvals.find(a=>a.taskId===id);
+
+  if(approval && approval.status!=='승인'){
+    alert(approval.status==='반려'
+      ?'반려된 업무는 실행할 수 없습니다.'
+      :'대표 승인 대기 중인 업무입니다.');
+    return;
+  }
+
+
+  
+  if(
+    /결제|송금|계약|구매|외부\s*전송|발송|공개\s*게시|삭제/.test(
+      t.title+" "+(t.detail||"")
+    ) && (!approval || approval.status!=='승인')
+  ){
+    alert("대표 승인이 필요한 업무입니다.");
+    return;
+  }
+
+
+  try{
+    const res=await fetch(API_URL+"/api/execute",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        task:t.title+" "+(t.detail||""),
+        assignedStaff:t.owner,
+        department:t.dept
+      })
+    });
+
+    const data=await res.json();
+
+    if(!res.ok||!data.success||!data.report)
+      throw new Error("실행 실패");
+
+    state.reports=state.reports||[];
+    state.reports.unshift({
+      ...data.report,
+      taskId:id
+    });
+
+    save();
+    alert("업무 실행 보고서 저장 완료!");
+  }catch(e){
+    alert("서버 연결 또는 실행에 실패했습니다.");
+  }
+}
+function taskHTML(t){return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="tag ${t.status==='완료'?'done':t.status==='진행 중'?'pending':''}">${esc(t.status)}</span></div><div class="muted">${esc(t.dept)} · ${esc(t.owner)} · 우선순위 ${esc(t.priority)}</div>${t.detail?`<p class="muted">${esc(t.detail)}</p>`:''}<div class="actions"><button onclick="executeTask(${t.id})">AI 직원 실행</button><button class="secondary" onclick="setStatus(${t.id},'진행 중')">진행 시작</button><button class="secondary" onclick="setStatus(${t.id},'완료')">완료</button><button class="secondary" onclick="requestApproval(${t.id})">승인 요청</button><button class="danger" onclick="deleteTask(${t.id})">삭제</button></div></div>`}
+function render(){
+ const ts=state.tasks;
+ const jobsDone=jobs.filter(j=>j.progress>=100).length;
+ const jobsProg=jobs.filter(j=>j.progress>0&&j.progress<100).length;
+ document.getElementById('mTasks').textContent=ts.length+jobs.length;
+ document.getElementById('mProgress').textContent=ts.filter(t=>t.status==='진행 중').length+jobsProg;
+ document.getElementById('mDone').textContent=ts.filter(t=>t.status==='완료').length+jobsDone;
+ document.getElementById('mApprovals').textContent=state.approvals.filter(a=>a.status==='대기').length;
+ const recent=[...ts.slice(0,3).map(t=>`<div class="item row"><span>${esc(t.title)}</span><span class="tag">${esc(t.status)}</span></div>`),...jobs.slice(0,2).map(j=>`<div class="item row"><span>[0.2] ${esc(j.title)}</span><span class="tag">${j.progress}%</span></div>`)].slice(0,3);
+ document.getElementById('recentTasks').innerHTML=recent.length?recent.join(''):'<div class="empty">등록된 업무가 없습니다.</div>';
+ document.getElementById('taskList').innerHTML=ts.length?ts.map(taskHTML).join(''):'<div class="empty">첫 업무를 등록해 보세요.</div>';
+ document.getElementById('approvalList').innerHTML=state.approvals.length?state.approvals.map(a=>`<div class="item"><div class="row"><b>${esc(a.title)}</b><span class="tag ${a.status==='대기'?'pending':'done'}">${esc(a.status)}</span></div><p class="muted">${esc(a.reason)}</p>${a.status==='대기'?`<div class="actions"><button onclick="decide(${a.id},'승인')">승인</button><button class="danger" onclick="decide(${a.id},'반려')">반려</button></div>`:''}</div>`).join(''):'<div class="empty">승인 대기 항목이 없습니다.</div>';
+ document.getElementById('aceStaff').innerHTML=STAFF.map(s=>`<div class="staff"><b>${s}</b><div class="muted">담당 ${jobs.filter(j=>j.owner===s).length}건</div></div>`).join('');
+ document.getElementById('aceTasks').innerHTML=jobs.length?jobs.map((j,i)=>`<div class="card" style="margin-bottom:10px"><div class="row"><b>${esc(j.title)}</b><span class="tag" id="acePct${i}">${j.progress}%</span></div><div class="muted">${esc(j.owner)}</div><input type="range" min="0" max="100" value="${j.progress}" oninput="aceUpdate(${i},this.value,false)" onchange="aceUpdate(${i},this.value,true)"><button type="button" class="danger" onclick="aceDelete(${i})">삭제</button></div>`).join(''):'<div class="card empty">등록된 0.2 업무가 없습니다.</div>';
+ document.getElementById('reportText').innerHTML=`일반 업무: <b>${ts.length}건</b> (대기 ${ts.filter(t=>t.status==='대기').length} · 진행 ${ts.filter(t=>t.status==='진행 중').length} · 완료 ${ts.filter(t=>t.status==='완료').length})<br>0.2 직원 업무: <b>${jobs.length}건</b> (완료 100%: ${jobsDone}건)<br>대표 승인 대기: <b>${state.approvals.filter(a=>a.status==='대기').length}건</b>`;
+ const reports=state.reports||[];
+
+ document.getElementById('executionReports').innerHTML=
+ reports.length
+ ? reports.map(r=>`
+   <div class="item">
+    <b>${esc(r.task||'업무')}</b>
+    <div class="muted">
+     ${esc(r.assignedStaff||'담당자 미지정')}
+     · ${esc(r.department||'')}
+    </div>
+    <p>${esc(r.result||'결과 없음')}</p>
+    <div class="muted">
+     ${esc(r.completedAt||'')}
+    </div>
+    <details>
+     <summary>보고서 상세 보기</summary>
+     <p>${(r.findings||[]).map(x=>esc(x)).join('<br>')}</p>
+     <p>${esc(r.followUp||'후속 조치 없음')}</p>
+    </details>
+   </div>
+ `).join('')
+ : '<div class="empty">아직 실행 결과 보고서가 없습니다.</div>';
+}
+function exportData(){const payload={mvp01:state,mvp02Jobs:jobs,exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gini-ace-backup.json';a.click();URL.revokeObjectURL(a.href)}
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+  <!-- GINI GINI ACE 0.3 -->
+<div id="ace03" style="margin:15px;padding:15px;border:1px solid #1769aa;border-radius:15px;background:white;color:#142536">
+
+<h2>🤖 AI 업무관리 0.3</h2>
+
+<label>업무 제목</label>
+<input id="recommendTitle" placeholder="업무 제목 입력">
+
+<button type="button" onclick="recommendStaff()">
+AI 담당자 추천
+</button>
+
+<p id="recommendResult"></p>
+
+<hr>
+
+<h3>업무 상태 및 결과 보고</h3>
+
+<label>업무 선택</label>
+<select id="job03"></select>
+
+<label>업무 상태</label>
+<select id="status03">
+<option>대기</option>
+<option>진행</option>
+<option>보류</option>
+<option>완료</option>
+</select>
+
+<label>결과 보고서</label>
+<textarea id="report03"
+placeholder="업무 결과를 입력하세요"></textarea>
+
+<button type="button" onclick="save03()">
+상태 및 보고서 저장
+</button>
+
+<p id="message03"></p>
+
+</div>
+
+<script>
+document.getElementById('ace02')
+.appendChild(document.getElementById('ace03'));
+
+function recommendStaff(){
+ const t=document.getElementById('recommendTitle').value.trim();
+ let s='AI 총괄기획';
+
+ if(!t){
+ alert('업무 제목을 입력하세요.');
+ return;
+ }
+
+ if(/조사|분석|시장|자료/.test(t))
+ s='AI 조사분석';
+ else if(/개발|코딩|프로그램|앱/.test(t))
+ s='AI 개발';
+ else if(/마케팅|광고|홍보/.test(t))
+ s='AI 마케팅';
+ else if(/재무|비용|회계|예산/.test(t))
+ s='AI 재무관리';
+ else if(/사업|영업|고객/.test(t))
+ s='AI 사업개발';
+
+ document.getElementById('recommendResult')
+ .textContent='추천 담당자: '+s;
+}
+
+function load03(){
+ const sel=document.getElementById('job03');
+ sel.innerHTML='';
+
+ jobs.forEach((j,i)=>{
+ const o=document.createElement('option');
+ o.value=i;
+ o.textContent=j.title;
+ sel.appendChild(o);
+ });
+
+ read03();
+}
+
+function read03(){
+ const i=document.getElementById('job03').value;
+ const j=jobs[i];
+
+ document.getElementById('status03').value=
+ j?.status03||'대기';
+
+ document.getElementById('report03').value=
+ j?.report03||'';
+}
+
+function save03(){
+ const i=document.getElementById('job03').value;
+
+ if(!jobs[i]){
+ alert('업무를 먼저 등록하세요.');
+ return;
+ }
+
+ jobs[i].status03=
+ document.getElementById('status03').value;
+
+ jobs[i].report03=
+ document.getElementById('report03').value;
+
+ save();
+
+ document.getElementById('message03')
+ .textContent='저장 완료';
+}
+
+document.getElementById('job03')
+.addEventListener('change',read03);
+
+const oldRender03=render;
+
+render=function(){
+ oldRender03();
+ load03();
+};
+
+load03();
+</script>
+  <!-- GINI GINI ACE 대표 대시보드 -->
+<section id="ceo03" class="card section">
+<h2>📊 대표 AI 직원 현황</h2>
+<div id="ceoStaff03"></div>
+</section>
+
+<script>
+function ceoDashboard03(){
+ const area=document.getElementById('ceoStaff03');
+ if(!area)return;
+
+ area.innerHTML=STAFF.map(name=>{
+ const list=jobs.filter(j=>j.owner===name);
+ const count=list.length;
+ const avg=count
+ ?Math.round(list.reduce((a,j)=>
+ a+Number(j.progress||0),0)/count):0;
+
+ return `
+ <div class="item">
+ <b>${esc(name)}</b>
+ <p>담당 업무: ${count}건</p>
+ <p>평균 진행률: ${avg}%</p>
+ <progress value="${avg}" max="100"
+ style="width:100%"></progress>
+ </div>`;
+ }).join('');
+}
+
+const previousRender03=render;
+render=function(){
+ previousRender03();
+ ceoDashboard03();
+};
+
+ceoDashboard03();
+</script>
+  <script>
+(function(){
+  const oldRender = render;
+
+  function aiApprovalPanel(){
+    const area = document.getElementById('ace02');
+    if(!area) return;
+
+    let panel = document.getElementById('aiApproval03');
+    if(panel) panel.remove();
+
+    panel = document.createElement('div');
+    panel.id = 'aiApproval03';
+    panel.style.cssText =
+      'margin:16px 0;padding:15px;background:#fff;'+
+      'border:1px solid #ccc;border-radius:12px;color:#102a43';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'AI 직원 업무 승인 요청';
+    panel.appendChild(heading);
+
+    jobs.forEach((job,index)=>{
+      if(!job.approvalKey03){
+        job.approvalKey03 =
+          'ai03_'+Date.now()+'_'+index+'_'+Math.random();
+      }
+
+      const box = document.createElement('div');
+      box.style.cssText =
+        'padding:12px;margin:8px 0;border:1px solid #ddd;'+
+        'border-radius:8px';
+
+      const title = document.createElement('strong');
+      title.textContent = job.title || 'AI 업무';
+      box.appendChild(title);
+
+      const records = state.approvals.filter(
+        a=>a.aiJobKey03===job.approvalKey03
+      );
+
+    const latest = records.length
+  ? records[records.length-1]
+  : null;
+
+const status = document.createElement('p');
+status.textContent =
+  '대표 승인 상태: ' +
+  (latest ? latest.status : '요청 전');
+
+if(latest){
+  job.approvalStatus03 = latest.status;
+  job.approvalUpdated03 = latest.id;
+}
+      box.appendChild(status);
+
+      const btn = document.createElement('button');
+      btn.textContent = '대표 승인 요청';
+      btn.style.cssText =
+        'background:#1565c0;color:white;border:0;'+
+        'padding:10px 16px;border-radius:8px;cursor:pointer';
+
+      if(latest && latest.status==='대기'){
+        btn.disabled = true;
+        btn.textContent = '승인 대기 중';
+      }
+
+      btn.onclick = ()=>{
+        state.approvals.push({
+          id:Date.now(),
+          aiJobKey03:job.approvalKey03,
+          title:job.title || 'AI 업무',
+          reason:'AI 직원 업무 대표 승인 요청',
+          status:'대기'
+        });
+        save();
+        showTab('approvals');
+      };
+
+      box.appendChild(btn);
+      panel.appendChild(box);
+    });
+
+    if(jobs.length===0){
+      const p=document.createElement('p');
+      p.textContent='등록된 AI 업무가 없습니다.';
+      panel.appendChild(p);
+    }
+
+    area.appendChild(panel);
+    localStorage.setItem(KEY_02,JSON.stringify(jobs));
+  }
+
+  render = function(){
+    oldRender();
+    aiApprovalPanel();
+  };
+
+  render();
+})();
+  </script>
+  <script>
+(function(){
+  const previousRender04 = render;
+
+  function executionPanel04(){
+    const area = document.getElementById('ace02');
+    if(!area) return;
+
+    const old = document.getElementById('execute04');
+    if(old) old.remove();
+
+    const panel = document.createElement('div');
+    panel.id = 'execute04';
+    panel.style.cssText =
+      'padding:16px;margin:16px 0;border:1px solid #888;border-radius:12px';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'AI 업무 실행 v0.4';
+    panel.appendChild(heading);
+
+    jobs.forEach(job=>{
+      const records = state.approvals.filter(
+        a=>job.approvalKey03 &&
+        a.aiJobKey03===job.approvalKey03
+      );
+
+      const latest = records[records.length-1];
+
+      const approved = latest &&
+        ['승인','승인완료'].includes(latest.status);
+
+      const box = document.createElement('div');
+      box.style.cssText =
+        'padding:12px;margin:10px 0;border:1px solid #888;border-radius:8px';
+
+      const title = document.createElement('strong');
+      title.textContent = job.title;
+      box.appendChild(title);
+
+      const btn = document.createElement('button');
+      btn.textContent = '업무 실행 테스트';
+      btn.disabled = !approved;
+
+      btn.style.cssText =
+        'display:block;margin:12px 0;padding:10px;border-radius:8px';
+
+      btn.onclick = ()=>{
+        if(!approved) return;
+
+        job.execution04 = {
+          status:'실행완료',
+          approvalId:latest.id,
+          time:new Date().toLocaleString('ko-KR'),
+          report:'승인된 업무의 실행 테스트가 완료되었습니다.'
+        };
+
+        save();
+      };
+
+      box.appendChild(btn);
+
+      const result = document.createElement('p');
+
+      result.textContent =
+        job.execution04
+        ? job.execution04.report
+        : approved
+          ? '실행 가능'
+          : '대표 승인 필요';
+
+      box.appendChild(result);
+      panel.appendChild(box);
+    });
+
+    area.appendChild(panel);
+  }
+
+  render = function(){
+    previousRender04();
+    executionPanel04();
+  };
+
+  render();
+})();
+  </script>
+</body>
+</html>
